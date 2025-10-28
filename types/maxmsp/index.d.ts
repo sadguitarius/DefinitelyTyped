@@ -42,6 +42,9 @@ declare function declareattribute(
 declare function embedmessage(method_name: string, ...arguments: any[]): void;
 declare function notifyclients(): void;
 declare function outlet(outlet_number: number, ...arguments: any[]): void;
+declare function outlet_array(outlet_number: number, array: any[]): void;
+declare function outlet_dictionary(outlet_number: number, dict: {}): void;
+declare function outlet_string(outlet_number: number, string: String): void;
 declare function setinletassist(inlet_number: number, object: any): void;
 declare function setoutletassist(outlet_number: number, object: any): void;
 
@@ -325,6 +328,32 @@ declare class Dict {
      * Write a file to disk in the YAML format.
      */
     export_yaml(filename: string): void;
+}
+
+/**
+ * Use the MaxArray class to create a JavaScript reference to a Max Array.
+ * You can give it an initial value by passing a list or Array value to the constructor.
+ *
+ * By setting the name property of the MaxArray, you can refer to an Array defined in the parent patcher.
+ * If you want to manipulate the Array value, call .stringify and JSON.parse to turn the Max Array into a JavaScript Array. 
+ * From there, you can use regular JavaScript array manipulation functions. To convert back, use JSON.stringify and .parse.
+ *
+ * To send a Max Array out of an outlet defined in JavaScript, send the string "array" followed by the name of the array.
+ */
+declare class MaxArray {
+    constructor(...initialvalue: any);
+
+    /**
+     * Update the value of the array.
+     */
+    set(...newvalue: any): void;
+
+    /**
+     * Parse array value from a string.
+     */
+    parse(string: String): MaxArray;
+
+    name: String;
 }
 
 /**
